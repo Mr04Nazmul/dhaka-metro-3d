@@ -1,0 +1,14 @@
+name: Metro import
+on: push
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git clone --depth 1 --filter=blob:none --no-checkout https://github.com/Mr04Nazmul/Test.git /tmp/src
+          cd /tmp/src
+          git ls-tree --name-only HEAD
+          git ls-tree -r --name-only HEAD | cut -d/ -f1,2 | sort -u | head -200
