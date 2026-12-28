@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          git clone --depth 1 --filter=blob:none --no-checkout https://github.com/Mr04Nazmul/Test.git /tmp/src
+          git clone --depth 1 --no-checkout https://github.com/Mr04Nazmul/Test.git /tmp/src
           cd /tmp/src
           git rev-parse HEAD
           git checkout HEAD -- . ':!bangladesh-3d' ':!.github'
